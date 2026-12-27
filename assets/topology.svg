@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img" aria-label="Three orchestration topologies: centralized star, decentralized mesh, hierarchical tree">
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="110" y="26" font-size="20" font-weight="600" fill="#1c2733" text-anchor="middle">Centralized</text>
+    <text x="110" y="48" font-size="14" fill="#5a6b7c" text-anchor="middle">supervisor star</text>
+    <g stroke="#0e5a8a" stroke-width="2">
+      <line x1="110" y1="120" x2="60" y2="190"/>
+      <line x1="110" y1="120" x2="110" y2="195"/>
+      <line x1="110" y1="120" x2="160" y2="190"/>
+    </g>
+    <circle cx="110" cy="120" r="16" fill="#0e5a8a"/>
+    <circle cx="60" cy="190" r="11" fill="#e9eef3" stroke="#0e5a8a" stroke-width="2"/>
+    <circle cx="110" cy="195" r="11" fill="#e9eef3" stroke="#0e5a8a" stroke-width="2"/>
+    <circle cx="160" cy="190" r="11" fill="#e9eef3" stroke="#0e5a8a" stroke-width="2"/>
+
+    <text x="330" y="26" font-size="20" font-weight="600" fill="#1c2733" text-anchor="middle">Decentralized</text>
+    <text x="330" y="48" font-size="14" fill="#5a6b7c" text-anchor="middle">peer mesh</text>
+    <g stroke="#0f6b5f" stroke-width="2">
+      <line x1="285" y1="140" x2="375" y2="140"/>
+      <line x1="285" y1="140" x2="300" y2="195"/>
+      <line x1="285" y1="140" x2="360" y2="195"/>
+      <line x1="375" y1="140" x2="300" y2="195"/>
+      <line x1="375" y1="140" x2="360" y2="195"/>
+      <line x1="300" y1="195" x2="360" y2="195"/>
+    </g>
+    <circle cx="285" cy="140" r="11" fill="#e9eef3" stroke="#0f6b5f" stroke-width="2"/>
+    <circle cx="375" cy="140" r="11" fill="#e9eef3" stroke="#0f6b5f" stroke-width="2"/>
+    <circle cx="300" cy="195" r="11" fill="#e9eef3" stroke="#0f6b5f" stroke-width="2"/>
+    <circle cx="360" cy="195" r="11" fill="#e9eef3" stroke="#0f6b5f" stroke-width="2"/>
+
+    <text x="555" y="26" font-size="20" font-weight="600" fill="#1c2733" text-anchor="middle">Hierarchical</text>
+    <text x="555" y="48" font-size="14" fill="#5a6b7c" text-anchor="middle">planner→worker tree</text>
+    <g stroke="#35506b" stroke-width="2">
+      <line x1="555" y1="105" x2="505" y2="155"/>
+      <line x1="555" y1="105" x2="605" y2="155"/>
+      <line x1="505" y1="155" x2="475" y2="205"/>
+      <line x1="505" y1="155" x2="535" y2="205"/>
+      <line x1="605" y1="155" x2="575" y2="205"/>
+      <line x1="605" y1="155" x2="635" y2="205"/>
+    </g>
+    <circle cx="555" cy="105" r="15" fill="#35506b"/>
+    <circle cx="505" cy="155" r="11" fill="#e9eef3" stroke="#35506b" stroke-width="2"/>
+    <circle cx="605" cy="155" r="11" fill="#e9eef3" stroke="#35506b" stroke-width="2"/>
+    <circle cx="475" cy="205" r="9" fill="#e9eef3" stroke="#35506b" stroke-width="2"/>
+    <circle cx="535" cy="205" r="9" fill="#e9eef3" stroke="#35506b" stroke-width="2"/>
+    <circle cx="575" cy="205" r="9" fill="#e9eef3" stroke="#35506b" stroke-width="2"/>
+    <circle cx="635" cy="205" r="9" fill="#e9eef3" stroke="#35506b" stroke-width="2"/>
+
+    <line x1="40" y1="262" x2="620" y2="262" stroke="#d5dde4" stroke-width="1.5"/>
+    <text x="40" y="286" font-size="14" fill="#5a6b7c">Static topology</text>
+    <text x="620" y="286" font-size="14" fill="#5a6b7c" text-anchor="end">Runtime dynamic adaptation (re-staff, re-form)</text>
+    <path d="M 560 258 L 620 262 L 560 266" fill="none" stroke="#d5dde4" stroke-width="1.5"/>
+  </g>
+</svg>
