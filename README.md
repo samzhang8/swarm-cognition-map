@@ -2,7 +2,7 @@
 
 **蜂群协作：多智能体系统的前沿认知地图**
 
-A living, versioned cognition map of multi-agent (swarm) orchestration as of late 2026 — topology taxonomy, protocol stack, empirical lessons, group cognitive pathologies, and the framework landscape. Format inspired by [Lilian Weng's Lil'Log](https://lilianweng.github.io/): one long post, iterated by version rather than rewritten.
+A living, versioned cognition map of multi-agent (swarm) orchestration as of late 2026 — topology taxonomy, protocol stack, empirical lessons, group cognitive pathologies, and the framework landscape.
 
 一份可跟踪、可迭代的多智能体蜂群协作认知地图：编排拓扑分类、协议栈分层、实证教训、群体认知病理与框架格局。
 
