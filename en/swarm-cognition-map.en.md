@@ -2,7 +2,7 @@
 
 > Frontier Cognition Notes · Swarm Series
 >
-> v1.0 · 2026-12-27 · Continuously tracked and iterated · Format inspired by Lilian Weng (Lil'Log)
+> v1.0 · 2026-12-27 · Continuously tracked and iterated
 
 ![Three orchestration topologies: centralized star, decentralized mesh, hierarchical tree, plus a static-to-dynamic adaptation axis](../assets/topology.svg)
 
@@ -20,7 +20,7 @@
 
 In June 2023, Lilian Weng published the now-famous diagram in her blog: the LLM as a brain, with three pillars — **Planning, Memory, Tool Use**. Three years on, that diagram has not aged. Claude Code's subagents, Cursor's agentic editing, and Devin's autonomous development all grew out of those three pillars. The three bottlenecks she identified back then (limited context, hard long-horizon planning, unreliable natural-language interfaces) remain the bottlenecks in 2026.
 
-But the question of 2026 is no longer "how does one agent do one thing well" — it is "how does a group of agents avoid getting in each other's way." That is the thesis of the agent swarm: multiple agents share one task and coordinate through **handoffs, message passing, or shared workspaces**, rather than a single agent grinding through everything end to end. This post follows Weng's format: establish the map first, then lay out the evidence, and finally leave a tracking list — and like her blog, **one long post governs three years, evolving through version bumps rather than rewrites**.
+But the question of 2026 is no longer "how does one agent do one thing well" — it is "how does a group of agents avoid getting in each other's way." That is the thesis of the agent swarm: multiple agents share one task and coordinate through **handoffs, message passing, or shared workspaces**, rather than a single agent grinding through everything end to end. This post establishes the map first, then lays out the evidence, and finally leaves a tracking list.
 
 ## 02 · One Map: A Taxonomy of Orchestration (Topology × Adaptation Axis)
 
@@ -109,8 +109,7 @@ Initial release: topology × adaptation-axis map, protocol layering, empirical l
 3. [Compare 15 Agent Swarm Frameworks](https://aimultiple.com/agent-swarm). AIMultiple, 2026-11.
 4. [How we built our multi-agent research system](https://www.anthropic.com/engineering/built-multi-agent-research-system). Anthropic Engineering, 2025-06.
 5. [Compare orchestration frameworks](https://learn.microsoft.com/en-us/training/modules/aaai-implement-multi-agent-orchestration-azure-ai-foundry/6-compare-orchestration-frameworks). Microsoft Learn, 2026.
-6. [Lil'Log](https://lilianweng.github.io/) — Lilian Weng's blog; the format of this post follows her style.
-7. [2026 重读 Lilian Weng：Agent 的三年与那张未老的地图](https://dicer-zz.github.io/posts/reread-lilianweng-agent-2026/). 2026-05. (In Chinese)
+6. [2026 重读 Lilian Weng：Agent 的三年与那张未老的地图](https://dicer-zz.github.io/posts/reread-lilianweng-agent-2026/). 2026-05. (In Chinese)
 
 ---
 
