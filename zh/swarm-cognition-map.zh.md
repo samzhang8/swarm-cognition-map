@@ -2,7 +2,7 @@
 
 > 前沿认知梳理 · 蜂群专题
 >
-> v1.0 · 2026-12-27 · 持续跟踪与迭代 · 体例参考 Lilian Weng（Lil'Log）
+> v1.0 · 2026-12-27 · 持续跟踪与迭代
 
 ![三种编排拓扑示意：集中式星形、去中心化网状、层级式树形，外加一条静态→动态适应轴](../assets/topology.svg)
 
@@ -20,7 +20,7 @@
 
 2023 年 6 月，翁荔（Lilian Weng）在博客里画了那张著名的图：LLM 是大脑，外挂 **Planning、Memory、Tool Use** 三根柱子。三年过去，这张图没有老——Claude Code 的 subagent、Cursor 的 agentic editing、Devin 的自主开发，都长在这三根柱子上。她当年写下的三道坎（上下文有限、长期规划难、自然语言接口不可靠），到 2026 年依然是瓶颈。
 
-但 2026 年的问题已经不再是「一个 agent 怎么做好一件事」，而是「一群 agent 怎么不打架」。这正是蜂群（agent swarm）的命题：多个 agent 共担一个任务，通过**交接（handoff）、消息传递或共享工作区**协调，而不是单体的「一竿子捅到底」。这篇博客按翁荔的体例来做：先立地图，再摆证据，最后留一份跟踪清单——并且像她的博客一样，**一篇长文管三年，靠版本迭代而不是靠重写**。
+但 2026 年的问题已经不再是「一个 agent 怎么做好一件事」，而是「一群 agent 怎么不打架」。这正是蜂群（agent swarm）的命题：多个 agent 共担一个任务，通过**交接（handoff）、消息传递或共享工作区**协调，而不是单体的「一竿子捅到底」。这篇博客先立地图，再摆证据，最后留一份跟踪清单。
 
 ## 02 · 一张地图：编排的分类学（拓扑 × 适应轴）
 
@@ -109,8 +109,7 @@ Python 多智能体编排由四家主导，代表四种编排心智模型，且�
 3. [Compare 15 Agent Swarm Frameworks](https://aimultiple.com/agent-swarm). AIMultiple, 2026-11.
 4. [How we built our multi-agent research system](https://www.anthropic.com/engineering/built-multi-agent-research-system). Anthropic Engineering, 2025-06.
 5. [Compare orchestration frameworks](https://learn.microsoft.com/en-us/training/modules/aaai-implement-multi-agent-orchestration-azure-ai-foundry/6-compare-orchestration-frameworks). Microsoft Learn, 2026.
-6. [Lil'Log](https://lilianweng.github.io/) — 翁荔博客，本文体例参照。
-7. [2026 重读 Lilian Weng：Agent 的三年与那张未老的地图](https://dicer-zz.github.io/posts/reread-lilianweng-agent-2026/). 2026-05.
+6. [2026 重读 Lilian Weng：Agent 的三年与那张未老的地图](https://dicer-zz.github.io/posts/reread-lilianweng-agent-2026/). 2026-05.
 
 ---
 
