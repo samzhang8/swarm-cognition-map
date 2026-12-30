@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>因子效果验证器 · 演示</title>
+<style>
+  :root{--ink:#1a2332;--sub:#5a6b82;--line:#e3e8f0;--ok:#0e8a5f;--warn:#c77d0a;--bad:#c23a3a;--bg:#f6f8fb;--card:#ffffff;--brand:#2456c4;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+  .wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px;}
+  h1{font-size:22px;margin-bottom:4px;}
+  .sub{color:var(--sub);font-size:13px;margin-bottom:20px;}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;}
+  .tab{flex:1;padding:10px 0;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;cursor:pointer;font-weight:600;color:var(--sub);}
+  .tab.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;}
+  .card h2{font-size:16px;margin-bottom:12px;}
+  .q{margin-bottom:14px;}
+  .q label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;}
+  .q .hint{font-size:12px;color:var(--sub);margin-bottom:6px;}
+  select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;}
+  .btn{width:100%;padding:13px 0;border:none;border-radius:10px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;}
+  .result{margin-top:14px;display:none;}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;}
+  .row:last-child{border-bottom:none;}
+  .badge{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;}
+  .b-ok{background:var(--ok);} .b-warn{background:var(--warn);} .b-bad{background:var(--bad);}
+  .advice{margin-top:10px;padding:12px;border-radius:10px;background:#fff8ec;border:1px solid #f0dfb8;font-size:13px;}
+  .advice b{color:#8a5a00;}
+  .foot{font-size:12px;color:var(--sub);text-align:center;margin-top:20px;}
+  .note{font-size:12px;color:var(--sub);margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>因子效果验证器</h1>
+  <div class="sub">AI 辅助因子效果验证 · 演示环境（按量付费接入演示）</div>
+
+  <div class="tabs">
+    <div class="tab on" id="tab-grid" onclick="switchTab('grid')">网格参数体检</div>
+    <div class="tab" id="tab-bias" onclick="switchTab('bias')">幸存者偏差自检</div>
+  </div>
+
+  <!-- 网格体检 -->
+  <div id="panel-grid">
+    <div class="card">
+      <h2>四项体检 · 10 分钟摸清网格参数的底</h2>
+      <div class="q">
+        <label>1. 基准价怎么定的？</label>
+        <div class="hint">网格中枢的锚</div>
+        <select id="g1">
+          <option value="ok">长期均线 / 箱体中轴</option>
+          <option value="bad">近期高低点 / 随手设的价</option>
+        </select>
+      </div>
+      <div class="q">
+        <label>2. 间距与标的日波动</label>
+        <div class="hint">填标的近期日均波动幅度（%），再填你的网格间距（%）</div>
+        <input type="number" id="g2v" step="0.1" placeholder="日均波动%，如 1.8" style="margin-bottom:8px;">
+        <input type="number" id="g2g" step="0.1" placeholder="网格间距%，如 2.5">
+      </div>
+      <div class="q">
+        <label>3. 每格资金怎么安排？</label>
+        <select id="g3">
+          <option value="ok">有递减设计，能承接单边跌 20% 以上</option>
+          <option value="warn">平均分配，勉强承接 10%–20%</option>
+          <option value="bad">没算过，可能一格打光</option>
+        </select>
+      </div>
+      <div class="q">
+        <label>4. 涨穿上轨 / 跌破下轨怎么办？</label>
+        <select id="g4">
+          <option value="ok">有预设：停格或转趋势处理</option>
+          <option value="bad">没预设，到时候再说</option>
+        </select>
+      </div>
+      <button class="btn" onclick="gradeGrid()">开始体检</button>
+      <div class="result" id="res-grid"></div>
+    </div>
+  </div>
+
+  <!-- 幸存者偏差 -->
+  <div id="panel-bias" style="display:none;">
+    <div class="card">
+      <h2>三步自检 · 查出回测里的幸存者偏差</h2>
+      <div class="q">
+        <label>1. 回测的股票名单怎么来的？</label>
+        <select id="s1">
+          <option value="ok">逐日时点名单（每个调仓日用当时在市的股票）</option>
+          <option value="bad">今天的全部 A 股名单跑历史</option>
+          <option value="warn">不清楚 / 数据源直接给的</option>
+        </select>
+      </div>
+      <div class="q">
+        <label>2. 数据源里退市股的覆盖？</label>
+        <select id="s2">
+          <option value="ok">包含退市股，回测区间内有退市样本</option>
+          <option value="bad">退市股数量为 0 或不含退市股</option>
+          <option value="warn">没查过</option>
+        </select>
+      </div>
+      <div class="q">
+        <label>3. 每个调仓日的选股域？</label>
+        <select id="s3">
+          <option value="ok">用「当时在市」的 PIT 选股域</option>
+          <option value="bad">用「现在还活着」的名单</option>
+          <option value="warn">没区分过</option>
+        </select>
+      </div>
+      <button class="btn" onclick="gradeBias()">开始自检</button>
+      <div class="result" id="res-bias"></div>
+    </div>
+  </div>
+
+  <div class="foot">本工具只做参数与方法自检，不预测行情、不荐股、不代跑回测。<br>历史回测不代表未来收益。</div>
+</div>
+
+<script>
+function switchTab(t){
+  document.getElementById('tab-grid').classList.toggle('on',t==='grid');
+  document.getElementById('tab-bias').classList.toggle('on',t==='bias');
+  document.getElementById('panel-grid').style.display=t==='grid'?'':'none';
+  document.getElementById('panel-bias').style.display=t==='bias'?'':'none';
+}
+function badge(cls,txt){return '<span class="badge '+cls+'">'+txt+'</span>';}
+function render(el,rows,advice){
+  let h='';
+  rows.forEach(r=>{h+='<div class="row"><span>'+r[0]+'</span>'+r[1]+'</div>';});
+  h+='<div class="advice"><b>最优先修改：</b>'+advice+'</div>';
+  el.innerHTML=h;el.style.display='block';
+}
+function gradeGrid(){
+  const v=parseFloat(document.getElementById('g2v').value),g=parseFloat(document.getElementById('g2g').value);
+  let r2;
+  if(!v||!g){r2=['warn','填一下波动率'];}
+  else{const ratio=g/v;r2=ratio>=1.5&&ratio<=3?['ok','间距≈'+ratio.toFixed(1)+'×波动，合适']:ratio<1.5?['warn','间距≈'+ratio.toFixed(1)+'×波动，偏密']:['warn','间距≈'+ratio.toFixed(1)+'×波动，偏疏'];}
+  const rows=[
+    ['基准价',document.getElementById('g1').value==='ok'?badge('b-ok','通过'):badge('b-bad','需修改')],
+    ['间距匹配',badge('b-'+r2[0],r2[1]==='填一下波动率'?'待填':r2[0]==='ok'?'通过':'提醒')],
+    ['仓位设计',document.getElementById('g3').value==='ok'?badge('b-ok','通过'):document.getElementById('g3').value==='warn'?badge('b-warn','提醒'):badge('b-bad','需修改')],
+    ['失效纪律',document.getElementById('g4').value==='ok'?badge('b-ok','通过'):badge('b-bad','需修改')]
+  ];
+  let advice='先补最致命的一项：';
+  if(document.getElementById('g4').value==='bad')advice+='预设网格失效条件（涨穿上轨/跌破下轨的处理），没有失效纪律的网格在单边行情里会大亏。';
+  else if(document.getElementById('g3').value==='bad')advice+='给每格资金做递减设计，确保能承接单边下跌 20% 以上，避免一格打光。';
+  else if(document.getElementById('g1').value==='bad')advice+='把网格中枢改锚到长期均线或箱体中轴，不要用近期高低点。';
+  else advice+='结构健康，保持间距与波动率的匹配并定期复检。';
+  render(document.getElementById('res-grid'),rows,advice);
+}
+function gradeBias(){
+  const vals=['s1','s2','s3'].map(id=>document.getElementById(id).value);
+  const names=['股票池时点','退市股覆盖','选股域重建'];
+  const rows=vals.map((v,i)=>[names[i],v==='ok'?badge('b-ok','通过'):v==='warn'?badge('b-warn','存疑'):badge('b-bad','确认有偏差')]);
+  let advice;
+  if(vals.every(v=>v==='ok'))advice='三项全过，回测未发现幸存者偏差；下一步建议查未来函数与交易成本两类同级陷阱。';
+  else if(vals.includes('bad'))advice='改用时点成分股名单重建选股域（含退市股、按公告日对齐），修复后回测变难看是正常且更接近真实。';
+  else advice='先弄清数据源的股票池口径：名单怎么来的、退市股在不在，再决定是否需要重建选股域。';
+  render(document.getElementById('res-bias'),rows,advice);
+}
+</script>
+</body>
+</html>
