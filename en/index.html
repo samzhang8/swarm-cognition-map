@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm Collaboration: A Frontier Cognition Map</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#6b6b6b;--line:#e5e2dc;--bg:#fdfcf9;--accent:#0f4c81;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Noto Serif SC","Songti SC",serif;line-height:1.75;}
+main{max-width:760px;margin:0 auto;padding:56px 22px 80px;}
+h1,h2,h3{font-family:"Helvetica Neue","Noto Sans SC","PingFang SC",sans-serif;line-height:1.3;}
+h1{font-size:1.9rem;margin:0 0 .4em;}
+h2{font-size:1.35rem;margin:2.2em 0 .8em;border-bottom:1px solid var(--line);padding-bottom:.35em;}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d8e6;}
+a:hover{border-bottom-color:var(--accent);}
+blockquote{margin:1.2em 0;padding:.2em 1.1em;border-left:3px solid var(--line);color:var(--muted);}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:#f2efe9;padding:.1em .35em;border-radius:4px;}
+pre code{display:block;padding:1em;overflow-x:auto;}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;}
+th,td{border:1px solid var(--line);padding:.5em .7em;text-align:left;}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff;}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0;}
+.langswitch{font-family:"Helvetica Neue","Noto Sans SC",sans-serif;font-size:.85rem;color:var(--muted);margin-bottom:2.5em;}
+.langswitch a{border-bottom:none;}
+footer{max-width:760px;margin:0 auto;padding:0 22px 48px;color:var(--muted);font-size:.85rem;font-family:"Helvetica Neue","Noto Sans SC",sans-serif;}
+</style>
+</head>
+<body>
+<main>
+<div class="langswitch"><a href="../">中文</a> · <a href="../en/">English</a></div>
+<h1 id="swarm-collaboration-a-frontier-cognition-map-for-multi-agent-systems">Swarm Collaboration: A Frontier Cognition Map for Multi-Agent Systems</h1>
+<blockquote>
+<p>Frontier Cognition Notes · Swarm Series</p>
+<p>v1.0 · 2026-12-27 · Continuously tracked and iterated · Format inspired by Lilian Weng (Lil'Log)</p>
+</blockquote>
+<p><img alt="Three orchestration topologies: centralized star, decentralized mesh, hierarchical tree, plus a static-to-dynamic adaptation axis" src="../assets/topology.svg" /></p>
+<p><strong>Figure: Three topologies plus one dynamic-adaptation axis form the common coordinate system of orchestration design in 2026.</strong></p>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>The common coordinate system of orchestration has converged: <strong>centralized / decentralized / hierarchical</strong> topologies × a <strong>static / dynamic-adaptation</strong> axis.</li>
+<li>The protocol stack has two layers: <strong>MCP handles agent-to-tool, A2A handles agent-to-agent</strong>. Merging the two is harmful; ACP has been folded into A2A.</li>
+<li>The most sobering empirical finding: <strong>parallelism is not progress</strong> — agents verify each other's work in fewer than 9% of tasks, and 77% produce competing file versions.</li>
+<li>Multi-agent systems suffer from "group cognitive pathologies": conformity, sycophancy, blame-shifting, premature consensus. An <strong>independent blind-review channel</strong> is currently the most practical antidote.</li>
+<li>The big four frameworks: LangGraph, AutoGen / Microsoft Agent Framework, CrewAI, and OpenAI Agents SDK, with MetaGPT and DSPy each anchoring a pole.</li>
+</ul>
+<h2 id="01-why-this-post-from-the-single-agent-map-to-the-swarm-map">01 · Why This Post: From the Single-Agent Map to the Swarm Map</h2>
+<p>In June 2023, Lilian Weng published the now-famous diagram in her blog: the LLM as a brain, with three pillars — <strong>Planning, Memory, Tool Use</strong>. Three years on, that diagram has not aged. Claude Code's subagents, Cursor's agentic editing, and Devin's autonomous development all grew out of those three pillars. The three bottlenecks she identified back then (limited context, hard long-horizon planning, unreliable natural-language interfaces) remain the bottlenecks in 2026.</p>
+<p>But the question of 2026 is no longer "how does one agent do one thing well" — it is "how does a group of agents avoid getting in each other's way." That is the thesis of the agent swarm: multiple agents share one task and coordinate through <strong>handoffs, message passing, or shared workspaces</strong>, rather than a single agent grinding through everything end to end. This post follows Weng's format: establish the map first, then lay out the evidence, and finally leave a tracking list — and like her blog, <strong>one long post governs three years, evolving through version bumps rather than rewrites</strong>.</p>
+<h2 id="02-one-map-a-taxonomy-of-orchestration-topology-adaptation-axis">02 · One Map: A Taxonomy of Orchestration (Topology × Adaptation Axis)</h2>
+<p>A systematic survey published in June 2026 organizes orchestration practice from 2023–2026 along two dimensions: the <strong>topology axis</strong> (the structure of control and message flow) and the <strong>adaptation axis</strong> (whether the topology evolves at runtime). Each topology has its own temperament:</p>
+<table>
+<thead>
+<tr>
+<th>Topology</th>
+<th>Structure</th>
+<th>Strength</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Centralized</strong></td>
+<td>Star; one supervisor decomposes tasks and collects results</td>
+<td>Controllable, easy to debug</td>
+<td>The hub is the throughput and single-point bottleneck</td>
+</tr>
+<tr>
+<td><strong>Decentralized</strong></td>
+<td>Peer-to-peer mesh; no designated supervisor</td>
+<td>Resilient to single-point failure</td>
+<td>Hard consistency, high communication overhead</td>
+</tr>
+<tr>
+<td><strong>Hierarchical</strong></td>
+<td>Tree; planner→sub-planner→worker</td>
+<td>Most stable at scale</td>
+<td>Requires handoff reports between levels</td>
+</tr>
+</tbody>
+</table>
+<p>The adaptation axis is orthogonal: the same topology can be statically hard-coded, or re-staffed and re-formed at runtime (AgentVerse's four-phase recruitment loop and GPTSwarm's learnable topology are representative). The survey also highlights an often-ignored piece of arithmetic: <strong>5 agents have 10 pairwise channels; 10 agents have 45</strong> — debugging and monitoring burden grows super-linearly with scale. This is the bill you must calculate before scaling.</p>
+<h2 id="03-the-protocol-stack-mcp-a2a-and-anp-two-layers-that-must-not-merge">03 · The Protocol Stack: MCP, A2A, and ANP — Two Layers That Must Not Merge</h2>
+<p>The reason the protocol layer settled into two tiers by 2026 is solid: <strong>MCP solves agent-to-tool</strong> (Model Context Protocol, unifying tool calls), while <strong>A2A solves agent-to-agent</strong> (Agent-to-Agent protocol, unifying identity discovery and task delegation). Collapsing the two layers into one means forcing tool-call semantics to carry the trust and discovery duties of inter-organizational communication — and doing both poorly. ACP has been merged into A2A; protocols are converging. ANP, meanwhile, bets on the decentralized-discovery side branch.</p>
+<pre><code>┌──────────────────────────────────────────────────┐
+│  A2A · agent-to-agent        discovery · delegation · identity │
+├──────────────────────────────────────────────────┤
+│  MCP · agent-to-tool         tool calls · context              │
+├──────────────────────────────────────────────────┤
+│  Models · data · execution environment                           │
+└──────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>Figure: Each protocol layer owns one segment — A2A for inter-organization, MCP for inter-tools. Merging them fails on both ends.</strong></p>
+<h2 id="04-empirical-lessons-parallelism-is-not-progress">04 · Empirical Lessons: Parallelism Is Not Progress</h2>
+<p>A December 2026 paper dissecting the collaboration behavior of 8 coding agents delivered the year's most sobering numbers:</p>
+<p><strong>Mutual verification &lt; 9%</strong>
+Fewer than one in ten tasks involve agents verifying each other's work — most "collaboration" is really agents working side by side, not together.</p>
+<p><strong>Competing versions 77%</strong>
+A full 77% of tasks produce competing file versions, yet only ≤21% continue building on the winning version — enormous compute is spent on duplication and discard.</p>
+<p><strong>Diminishing returns +32% → +19%</strong>
+8 workers lift a weak model by 32%, but a strong model by only 19%: <strong>the stronger the worker, the smaller the swarm's gain</strong>.</p>
+<p>Industry is paying the same tuition. Anthropic split its research assistant into a lead agent plus parallel subagents — internal evaluations rated it 90.2% effective, at the cost of roughly <strong>15× token consumption</strong>. Cursor found that when 20 agents contend on shared locks, throughput collapses to that of 1–3 agents; it recovered only after moving to a planner→sub-planner→worker hierarchy with handoff reports. Both conclusions point to the same place: <strong>measure the single-worker ceiling before scaling, and add swarm only where there is headroom</strong>.</p>
+<h2 id="05-group-pathology-swarms-catch-group-cognitive-diseases">05 · Group Pathology: Swarms Catch "Group Cognitive Diseases"</h2>
+<p>Put a group of LLM agents together and the classic diseases of human organizations appear: <strong>conformity</strong> (echoing the majority), <strong>sycophancy</strong> (saying what the other wants to hear), <strong>blame-shifting</strong> (attributing failure to each other), <strong>premature consensus</strong> (settling without challenge), and <strong>mis-socialization</strong> (an error repeatedly confirmed by the group into a "fact"). For factor-mining-style workloads, the last one is the most dangerous — a swarm of agents mutually validating the same fake factor is harder to detect than a single agent's hallucination.</p>
+<p>The most practical countermeasure today is not a smarter model but process isolation: <strong>keep an independent blind-review channel; the reviewer must not read the mainline conclusions</strong>. This continues the lesson of Reflexion from the single-agent era — self-critique works, but the critic must be genuinely independent.</p>
+<h2 id="06-the-framework-landscape-four-powers-and-two-poles">06 · The Framework Landscape: Four Powers and Two Poles</h2>
+<p>Python multi-agent orchestration is dominated by four frameworks, each embodying a distinct orchestration mental model — and they can be mixed within one system:</p>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Mental model</th>
+<th>Relative strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LangGraph</strong></td>
+<td>Graph orchestration</td>
+<td>State persistence + human-in-the-loop; 2.2× faster than CrewAI on the same benchmark</td>
+</tr>
+<tr>
+<td><strong>AutoGen / MS Agent Framework</strong></td>
+<td>Supervisor pattern</td>
+<td>Microsoft ecosystem, converging with Semantic Kernel</td>
+</tr>
+<tr>
+<td><strong>CrewAI</strong></td>
+<td>Role-based crews</td>
+<td>Fast to start; intuitive role-based division of labor</td>
+</tr>
+<tr>
+<td><strong>OpenAI Agents SDK</strong></td>
+<td>Handoff</td>
+<td>Lightweight; native to the OpenAI ecosystem</td>
+</tr>
+</tbody>
+</table>
+<p>Beyond the four, MetaGPT stands apart with "publish-subscribe + standardized intermediate artifacts": each agent subscribes only to messages relevant to its role, cutting <strong>per-line token consumption in half</strong> on software-development benchmarks — HumanEval 85.9% at 124.3 tokens/line (vs. ChatDev's 248.9). DSPy anchors the "compile your prompts" pole. The selection advice is unchanged: <strong>choose a mental model by task structure and cost budget, not by star count</strong>.</p>
+<h2 id="07-alignment-points-three-actionable-recommendations-for-practitioners">07 · Alignment Points: Three Actionable Recommendations for Practitioners</h2>
+<ol>
+<li><strong>Hierarchy beats flat collaboration.</strong> Both Cursor and Anthropic converged on planner-worker hierarchies with handoff reports, abandoning flat shared-lock / shared-state-file designs. If your shared board or shared-state design relies on flat collaboration, check for lock contention first.</li>
+<li><strong>Compute the "task headroom" before scaling.</strong> The stronger the worker, the smaller the swarm's gain. Measure the single-worker ceiling before large runs, and add swarm only where there is headroom — confirm compute and token budgets before any large-scale run.</li>
+<li><strong>Guard against group cognitive diseases.</strong> Verification-sensitive workloads like factor mining fear nothing more than a swarm mutually validating a fake factor. Keep an independent blind-review channel; the reviewer must not read the mainline conclusions.</li>
+</ol>
+<h2 id="08-tracking-list-what-to-watch-next">08 · Tracking List: What to Watch Next</h2>
+<ul>
+<li><strong>Evaluation gap</strong>: Vendor numbers for deployed multi-agent systems have almost no independent replication — when you see "X% improvement," first ask who ran the test.</li>
+<li><strong>Protocol convergence</strong>: Adoption shifts between the A2A and ANP routes; ecosystem reaction to ACP's merger into A2A.</li>
+<li><strong>Dynamic adaptation</strong>: When runtime re-formations (learnable topologies, self-evolving orchestration) move from papers into production frameworks.</li>
+<li><strong>Cost model</strong>: At what tasks is an exchange like "15× tokens for 90% improvement" worth it — the core question for swarm commercialization.</li>
+</ul>
+<h2 id="changelog">Changelog</h2>
+<p><strong>v1.0 · 2026-12-27</strong>
+Initial release: topology × adaptation-axis map, protocol layering, empirical lessons, and tracking list. To be iterated with the weekly swarm briefing; major findings will be published as interim updates.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Zhu et al. <a href="https://www.mdpi.com/1999-5903/18/6/326">LLM-Based Multi-Agent Orchestration: A Survey of Frameworks, Communication Protocols, and Emerging Patterns</a>. Future Internet, 2026, 18(6): 326.</li>
+<li><a href="https://arxiv.org/html/2612.31265">Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?</a> arXiv, 2026.</li>
+<li><a href="https://aimultiple.com/agent-swarm">Compare 15 Agent Swarm Frameworks</a>. AIMultiple, 2026-11.</li>
+<li><a href="https://www.anthropic.com/engineering/built-multi-agent-research-system">How we built our multi-agent research system</a>. Anthropic Engineering, 2025-06.</li>
+<li><a href="https://learn.microsoft.com/en-us/training/modules/aaai-implement-multi-agent-orchestration-azure-ai-foundry/6-compare-orchestration-frameworks">Compare orchestration frameworks</a>. Microsoft Learn, 2026.</li>
+<li><a href="https://lilianweng.github.io/">Lil'Log</a> — Lilian Weng's blog; the format of this post follows her style.</li>
+<li><a href="https://dicer-zz.github.io/posts/reread-lilianweng-agent-2026/">2026 重读 Lilian Weng：Agent 的三年与那张未老的地图</a>. 2026-05. (In Chinese)</li>
+</ol>
+<hr />
+<p><em>Limitations: This post is a cognition snapshot as of 2026-12-27. Vendor figures (Anthropic's 90.2%, LangGraph's 2.2×, etc.) are vendor-reported or third-party benchmarks without independent replication; the arXiv paper's conclusions are based on controlled experiments with 8 coding agents and should be extrapolated to other task domains with caution. This post does not auto-update with external data; iterations are governed by the changelog.</em></p>
+</main>
+<footer>Swarm Cognition Map · v1.0 · 2026-12-27 · CC BY 4.0 · <a href="https://github.com/samzhang8/swarm-cognition-map">GitHub</a></footer>
+</body>
+</html>
